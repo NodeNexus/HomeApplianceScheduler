@@ -1,0 +1,33 @@
+name: Compile
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:esp32
+          platforms: |
+            - name: esp32:esp32
+              version: 4.0.0
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          libraries: |
+            - name: ESP Async WebServer
+              version: 3.12.1
+            - name: Async TCP
+              version: 3.6.1
+            - name: ArduinoJson
+              version: 7.4.3
+            - name: RTClib
+              version: 2.1.4
+          sketch-paths: |
+            - HomeApplianceScheduler
