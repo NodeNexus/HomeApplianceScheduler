@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance scheduler by Vaishnav Balpande</title>
+<meta name="description" content="A weekly timer for two appliances that keeps its plan through power cuts and never needs the internet.">
+<link rel="canonical" href="https://nodenexus.github.io/HomeApplianceScheduler/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Appliance scheduler by Vaishnav Balpande">
+<meta property="og:description" content="A weekly timer for two appliances that keeps its plan through power cuts and never needs the internet.">
+<meta property="og:url" content="https://nodenexus.github.io/HomeApplianceScheduler/">
+<meta property="og:image" content="https://nodenexus.github.io/HomeApplianceScheduler/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/HomeApplianceScheduler">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Appliance scheduler</h1><p class="lead">A weekly timer for two appliances that keeps its plan through power cuts and never needs the internet.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/HomeApplianceScheduler">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div class="device"><p class="address"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6.4a8 8 0 0 1 11 0M4.8 9a4.8 4.8 0 0 1 6.4 0"/><circle cx="8" cy="11.8" r="1.1" fill="currentColor"/></svg><span>192.168.4.1</span></p><iframe src="device.html" title="The page this board serves"></iframe></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">On the left is the page the board really serves. The board, its sensors and the world around it are simulated.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Set a time on the page, then speed up the clock and watch the relays follow the plan.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>One on and off time per appliance for each day of the week.</li><li>Handles periods that run past midnight, such as 22:00 to 06:00.</li><li>Keeps time with a battery-backed DS3231, and stores the plan in flash.</li><li>Leaves both relays off if the clock is missing or was never set.</li><li>Sets the clock from your phone with one button.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>ESP32 dev board</li><li>DS3231 clock module with a coin cell</li><li>2-channel relay board</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">ESP32</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="2">DS3231</th><td class="pinname">SDA</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">GPIO21</td></tr><tr><td class="pinname">SCL</td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">GPIO22</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Relay 1</th><td class="pinname">IN</td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">GPIO19</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Relay 2</th><td class="pinname">IN</td><td class="wire" aria-hidden="true" style="--wire:#4877a8"></td><td class="edge">GPIO18</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>DS3231 to 3.3 V, relay board to 5 V, all grounds together.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>ESP Async WebServer 3.12.1</li><li>Async TCP 3.6.1</li><li>ArduinoJson 7.4.3</li><li>RTClib 2.1.4</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>HomeApplianceScheduler.ino</code> in the Arduino IDE and change <code>AP_PASSWORD</code> near the top (8 characters or more).</div></li><li><div>Choose the board <strong>ESP32 Dev Module</strong> and upload.</div></li><li><div>Join the Wi-Fi network <code>Scheduler-ESP32</code> with your phone and open <a href="http://192.168.4.1">http://192.168.4.1</a>.</div></li><li><div>Press <strong>Set the clock from this phone</strong> once, then add your times.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>RELAY_ON</code></td><td role="cell">HIGH</td><td role="cell">Use <code>LOW</code> for relay boards that switch on a low signal.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>One period per appliance per day.</li><li>Relays that switch mains voltage need an enclosure, a fuse and someone who knows mains wiring.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>ESP32 Dev Module</strong> (esp32:esp32 4.0.0), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../SmartEnergyMeter/"><span>Next project</span><b>Smart energy meter</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/appliances.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
